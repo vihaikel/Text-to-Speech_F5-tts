@@ -1,0 +1,33 @@
+
+[project]
+name = "project-4-text-to-speech"
+version = "0.1.0"
+description = "Text to Speech using F5-TTS"
+readme = "README.md"
+authors = [
+    { name = "vihaikel", email = "yoanfandieffendi@gmail.com" }
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "f5-tts>=1.2.1",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "torchaudio==2.11.1",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu134" }
+torchvision = { index = "pytorch-cu134" }
+torchaudio = { index = "pytorch-cu134" }
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[project.scripts]
+project-4-text-to-speech = "project_4_text_to_speech:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
